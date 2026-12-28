@@ -1,0 +1,35 @@
+# Only source belongs in the repository.
+
+# Built versions. The zips for players go to the Releases page.
+release/
+bin/
+obj/
+publish/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.nupkg
+
+# Logs, test results and recordings
+*.log
+logs/
+TestResults/
+*.trx
+*.binlog
+*.dmp
+*.etl
+
+# Settings of this PC and editors
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+.claude/
+
+# Secrets
+.env
+*.pfx
+*.snk

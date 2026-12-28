@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the tray icon, which WPF doesn't have. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>IerOverlay</RootNamespace>
+    <AssemblyName>IER-Overlay</AssemblyName>
+    <Product>IER Overlay</Product>
+    <Version>4.3.0</Version>
+    <AssemblyTitle>IER Overlay</AssemblyTitle>
+    <Company>Iron Eagle Republic</Company>
+    <Copyright>Copyright 2026 Iron Eagle Republic</Copyright>
+    <Description>IER Overlay: live stats for Star Citizen. Unofficial.</Description>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- High DPI is set in the manifest, because WPF starts first. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <!-- Release builds are for sharing: no debug files, because they contain local folder names. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.36.2" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.85.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.86.0" PrivateAssets="all" />
+    <Protobuf Include="Protos\**\*.proto" ProtoRoot="Protos" GrpcServices="Client" />
+  </ItemGroup>
+
+</Project>
